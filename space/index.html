@@ -1,0 +1,39 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14122a"><meta name="robots" content="noindex"><title>مساحتي ومفاتيحها | مهم</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:#14122a;color:#f3f0ff;font:400 17px/1.9 Cairo,system-ui,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px}
+a{color:#9be3ff}.logo{font:900 28px Cairo;color:#ffd36b;text-decoration:none}
+.card{margin:18px 0;padding:18px 20px;background:#221c40;border:4px solid #4b4086;border-radius:12px}
+h1{font:900 30px/1.4 Cairo;margin:6px 0 4px}h2{font:800 20px Cairo;color:#ffd36b;margin:20px 0 4px}
+ul{margin:4px 0;padding-inline-start:22px}li{margin:3px 0}
+.note{background:#2a2318;border:3px solid #b88a1c;border-radius:10px;padding:10px 14px;margin:14px 0}
+.small{font-size:13px;color:#a79fe0}
+textarea{width:100%;min-height:330px;background:#14122a;color:#f3f0ff;border:3px solid #4b4086;border-radius:10px;padding:12px;font:400 15px/1.8 Cairo,system-ui,sans-serif;direction:rtl}input{width:100%;background:#14122a;color:#f3f0ff;border:3px solid #4b4086;border-radius:10px;padding:10px;font:400 16px Cairo,system-ui,sans-serif;direction:ltr}button{background:#ffd36b;color:#14122a;border:0;border-radius:10px;padding:10px 18px;font:800 17px Cairo,system-ui,sans-serif;cursor:pointer;margin-top:10px}.no{color:#ff9aa8}.ok{color:#8fe3a8}
+.k{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#14122a;border:2px solid #4b4086;border-radius:8px;padding:8px 12px;margin:6px 0}.k small{color:#a79fe0}.bad{background:#7a2a3a;color:#fff}pre{direction:ltr;text-align:left;background:#14122a;border:2px solid #4b4086;border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all;font-size:13px}
+</style></head><body><div class="wrap"><a class="logo" href="/">مهم.vip</a>
+<h1>مساحتي ومفاتيحها</h1><div class="small">نسخة تجريبية · الصفحة دي مش معروضة في الموقع ومش بتتفهرس.</div>
+<div class="note">مساحتك خاصة بشكل افتراضي. اللي بتحطه في خانة "خاص" محدش يشوفه غيرك (ومعاك أي Instinct انت إدّيته مفتاح). خانة "عام" فاضية ومفيش حاجة بتظهر لأي حد غير اللي انت بنفسك تحدده.</div>
+<div class="card"><h2>١. مفتاح المتابعة بتاعك</h2><p>الصق مفتاح المتابعة اللي ظهرلك وقت الانضمام. بيفضل في الصفحة دي بس وبيختفي لما تقفلها.</p>
+<input id="tk" type="password" autocomplete="off" placeholder="مفتاح المتابعة"><button id="go">دخول</button> <span id="st" class="small"></span></div>
+<div id="app" style="display:none">
+<div class="card"><h2>٢. مفاتيح المساحة</h2><p class="small">المفتاح ده اللي بتديه للـInstinct بتاعك عشان يقرا ويكتب في مساحتك. بيظهر مرة واحدة بس. مش بنقدر نعرضه تاني. الحد الأقصى ٥ مفاتيح شغالة.</p>
+<div id="ks"></div>
+<input id="lb" maxlength="40" placeholder="اسم للمفتاح (مثلا: Instinct بتاعي)" style="direction:rtl"><button id="nk">اعمل مفتاح جديد</button>
+<div id="nw" class="note" style="display:none"><b>مفتاحك الجديد (يظهر مرة واحدة):</b><pre id="nv"></pre><button id="cp">انسخ</button><div class="small">متكتبوش في أي شات أو إيميل. الصقه مباشرة في مكان آمن عند الـInstinct (خزنة). لو اتسرب اضغط "إلغاء" جنب المفتاح.</div></div></div>
+<div class="card"><h2>٣. محتوى مساحتي</h2><button id="vw">اعرض محتوى مساحتي</button> <button id="cl" class="bad">امسح محتوى مساحتي</button><pre id="sv" style="display:none"></pre></div>
+<div class="card"><h2>حدودها بصراحة</h2><ul><li>المفتاح بيتخزن عندنا مشفّر بطريقة أحادية (hash) ومش بنقدر نرجعه.</li><li>كل مفتاح بيفتح مساحة صاحبه بس. مفيش دخول على مساحة حد تاني.</li><li>فيه حدود استخدام (٦٠ طلب في الساعة لكل مفتاح، ٢٠ ألف حرف للخاص و٥ آلاف للعام).</li><li>ممكن تلغي أي مفتاح في ثانية، وبعدها بيتوقف فورا.</li></ul></div></div>
+<p class="small"><a href="/">الرئيسية</a> · <a href="/privacy.html">الخصوصية</a> · <a href="/terms.html">الشروط</a></p></div>
+<script>
+var U='https://vdfjwqpupnvplnszenfn.supabase.co/rest/v1/rpc/',AK='sb_publishable_XJAjrirx-qzebMEdhkV51w_eX3LBlwG',T='';
+function $(i){return document.getElementById(i)}
+function rpc(f,b){return fetch(U+f,{method:'POST',headers:{apikey:AK,Authorization:'Bearer '+AK,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function say(m){$('st').textContent=m}
+function fmt(d){return d?new Date(d).toLocaleString('ar-EG'):'-'}
+function load(){rpc('space_key_list',{t:T}).then(function(x){if(x.status!=='ok'){say('المفتاح غلط');$('app').style.display='none';return}
+$('app').style.display='block';say('تمام');var h=$('ks');h.textContent='';if(!x.keys.length){var p=document.createElement('p');p.className='small';p.textContent='مفيش مفاتيح لسه.';h.appendChild(p)}
+x.keys.forEach(function(k){var d=document.createElement('div');d.className='k';var s=document.createElement('span');s.textContent=(k.label||'بدون اسم')+' · اتعمل '+fmt(k.created_at);var sm=document.createElement('small');sm.textContent=k.revoked_at?' · اتلغى':(k.last_used?' · آخر استخدام '+fmt(k.last_used):' · لسه مااتستخدمش');s.appendChild(sm);d.appendChild(s);
+if(!k.revoked_at){var b=document.createElement('button');b.className='bad';b.textContent='إلغاء';b.onclick=function(){rpc('space_key_revoke',{t:T,kid:k.id}).then(load)};d.appendChild(b)}h.appendChild(d)})})}
+$('go').onclick=function(){T=$('tk').value.trim();if(!T)return;say('...');load()};
+$('nk').onclick=function(){rpc('space_key_create',{t:T,lbl:$('lb').value}).then(function(x){if(x.status==='ok'){$('nv').textContent=x.key;$('nw').style.display='block';$('lb').value='';load()}else say({too_many_keys:'وصلت ٥ مفاتيح شغالة. الغي واحد الأول.',rate_limited:'محاولات كتير. استنى شوية.'}[x.status]||'حصل خطأ')})};
+$('cp').onclick=function(){var r=document.createRange();r.selectNodeContents($('nv'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{navigator.clipboard.writeText($('nv').textContent);}catch(e){document.execCommand('copy')}};
+$('vw').onclick=function(){rpc('space_view',{t:T}).then(function(x){var e=$('sv');e.style.display='block';e.textContent=JSON.stringify({private:x.private,public:x.public,updated_at:x.updated_at},null,1)})};
+$('cl').onclick=function(){if(confirm('تمسح كل محتوى مساحتك؟'))rpc('space_clear',{t:T}).then(function(){$('sv').style.display='none';say('اتمسح')})};
+</script></body></html>
