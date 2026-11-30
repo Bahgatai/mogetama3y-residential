@@ -56,33 +56,40 @@ input:focus,select:focus{outline:0;border-color:#ffd36b}
 <h2 class="s">شوف اللعبة اللي بنشتغل عليها</h2>
 <div class="st" style="text-align:center"><div id="dv"><button class="btn" id="dp" type="button">▶ شغّل الفيديو التوضيحي (١٢ ثانية)</button></div>
 <p class="cap" style="margin-top:8px">لقطات من محرك اللعبة الداخلي (مركز القيادة) <b>ببيانات تجريبية</b>، مش بيانات حقيقية. الشخصيات ذكاء اصطناعي، والحركة تمثيل.</p></div>
-<h2 class="s" id="join">الوصول المبكر: سجّل اهتمامك</h2>
-<form id="f" novalidate>
+<h2 class="s" id="join">التسجيل بالدعوة فقط</h2>
+<div id="inv"><div class="cap" id="imsg">المنصة دي بالدعوة فقط. للتسجيل لازم رابط دعوة من حد عضو. مفيش تسجيل عام.</div>
+<form id="f" novalidate style="display:none">
 <label for="n">الاسم (اختياري)</label><input id="n" type="text" maxlength="80" autocomplete="name">
 <label for="e">الإيميل *</label><input id="e" type="email" maxlength="120" required autocomplete="email" dir="ltr" style="text-align:left">
-<label for="i">عايز تبني إيه؟</label><select id="i"><option value="">اختار (اختياري)</option><option value="company">شركة</option><option value="game">لعبة</option><option value="both">الاتنين</option></select>
-<div class="chk"><input id="c" type="checkbox"><label for="c" style="font:400 14px Cairo;margin:0">موافق تسجلوا إيميلي علشان تبلّغوني بخصوص النسخة التجريبية بس. مفيش إعلانات ولا مشاركة مع حد. (<a href="/privacy.html" style="color:#9be3ff">الخصوصية</a>)</label></div>
-<button class="btn" id="b" type="submit">سجّلني في الوصول المبكر</button>
+<div class="chk"><input id="c" type="checkbox"><label for="c" style="font:400 14px Cairo;margin:0">موافق تسجلوا الاسم والإيميل علشان العضوية وتبلّغوني بخصوص النسخة التجريبية بس. مفيش إعلانات ولا مشاركة مع حد. (<a href="/privacy.html" style="color:#9be3ff">الخصوصية</a>)</label></div>
+<button class="btn" id="b" type="submit">سجّلني بالدعوة</button>
 <div id="msg" role="status"></div>
-<div class="cap" style="margin-top:8px">التسجيل ده مش اشتراك ولا دفع ومش حجز مكان مضمون. هو بس بيسجل اهتمامك.</div>
-</form>
+</form><div id="res" style="display:none"></div></div>
 <div class="foot">مشروع تاني من نفس الشغل: <a href="/m/">مجتمعي</a> (نسخة اختبار بدعوة، لسه تجريبية).<br><a href="/privacy.html">الخصوصية</a> · <a href="/terms.html">الشروط</a> · <a href="/en/">English</a></div>
 </div>
 <script>
 (function(){var h=location.hash||'';if(/access_token|refresh_token|type=|error_description|^#\//.test(h)){location.replace('/m/'+h);return}
 
 var dp=document.getElementById('dp');if(dp)dp.addEventListener('click',function(){dp.disabled=true;var s=document.createElement('script');s.src='/demo.js';s.onload=function(){var bin=atob(window.DEMO_B64),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);var v=document.createElement('video');v.src=URL.createObjectURL(new Blob([a],{type:'video/mp4'}));v.controls=true;v.autoplay=true;v.muted=true;v.loop=true;v.playsInline=true;v.style.cssText='width:100%;max-width:640px;border:4px solid #4b4086;border-radius:8px';var d=document.getElementById('dv');d.innerHTML='';d.appendChild(v)};s.onerror=function(){dp.disabled=false};document.head.appendChild(s)});
-var f=document.getElementById('f'),m=document.getElementById('msg'),b=document.getElementById('b');
-var U='https://vdfjwqpupnvplnszenfn.supabase.co/rest/v1/rpc/waitlist_join',K='sb_publishable_XJAjrirx-qzebMEdhkV51w_eX3LBlwG';
+var S={"h": "التسجيل بالدعوة فقط", "none": "المنصة دي بالدعوة فقط. للتسجيل لازم رابط دعوة من حد عضو. مفيش تسجيل عام.", "bad": "رابط الدعوة ده مش صحيح أو خلص عدد دعواته.", "intro": "معاك دعوة صالحة. التسجيل هنا عضوية ووصول مبكر بس، مش اشتراك ولا دفع، ومش حجز مكان مضمون. ربط الـInstinct بالموقع لسه ما اتبناش.", "n": "الاسم (اختياري)", "e": "الإيميل *", "c": "موافق تسجلوا الاسم والإيميل علشان العضوية وتبلّغوني بخصوص النسخة التجريبية بس. مفيش إعلانات ولا مشاركة مع حد.", "priv": "الخصوصية", "btn": "سجّلني بالدعوة", "wait": "بسجّل…", "mail": "اكتب إيميل صحيح.", "cons": "لازم توافق على تسجيل البيانات الأول.", "exists": "الإيميل ده مسجّل قبل كده.", "full": "الدعوة دي خلص عدد دعواتها.", "err": "ماتسجّلش، جرّب تاني بعد شوية.", "done": "✔ اتسجّلت عضو. ده لينك الدعوة الخاص بيك (", "of": " دعوات، بتتحسب لما حد يسجّل فعلًا):", "keyh": "رابط حالتك الخاص (احتفظ بيه، مش للمشاركة):", "used": "اتسجّل بدعوتك:", "left": "المتبقي:", "stat": "ده لينك الدعوة الخاص بيك. عدد اللي سجّلوا بيه:", "nof": "رابط الحالة مش صحيح.", "copy": "نسخ", "copied": "اتنسخ"},B='https://xn--hhbaf.vip',U='https://vdfjwqpupnvplnszenfn.supabase.co/rest/v1/rpc/',K='sb_publishable_XJAjrirx-qzebMEdhkV51w_eX3LBlwG',Q=new URLSearchParams(location.search),IC=(Q.get('i')||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,24),KT=(Q.get('k')||'').replace(/[^a-z0-9]/g,'').slice(0,80);
+function rp(fn,b){return fetch(U+fn,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.ok?r.json():Promise.reject()})}
+var f=document.getElementById('f'),m=document.getElementById('msg'),b=document.getElementById('b'),im=document.getElementById('imsg'),rs=document.getElementById('res');
+function mk(t,x,st){var e=document.createElement(t);if(x)e.textContent=x;if(st)e.style.cssText=st;return e}
+function link(code){var d=mk('div',null,'direction:ltr;text-align:left;word-break:break-all;background:#14112b;border:2px solid #4b4086;border-radius:8px;padding:8px;margin:8px 0'),u=B+'/?i='+code;d.textContent=u;var cb=mk('button',S.copy,'margin-inline-start:8px');cb.className='btn';cb.type='button';cb.style.fontSize='14px';cb.onclick=function(){try{navigator.clipboard.writeText(u);cb.textContent=S.copied}catch(e){}};var w=mk('div');w.appendChild(d);w.appendChild(cb);return w}
+function show(x,keyLink){rs.style.display='block';rs.textContent='';f.style.display='none';im.style.display='none';
+rs.appendChild(mk('p',keyLink?S.stat+' '+x.used+' / '+x.quota:S.done+x.quota+S.of));rs.appendChild(link(x.code));
+rs.appendChild(mk('p',S.used+' '+x.used+' · '+S.left+' '+(x.quota-x.used)));
+if(!keyLink&&x.token){rs.appendChild(mk('p',S.keyh));var d=mk('div',B+'/?k='+x.token,'direction:ltr;text-align:left;word-break:break-all;background:#14112b;border:2px solid #4b4086;border-radius:8px;padding:8px');rs.appendChild(d)}}
+if(KT){rp('invite_status',{t:KT}).then(function(x){if(x.status==='ok')show(x,true);else im.textContent=S.nof}).catch(function(){im.textContent=S.err})}
+else if(IC){rp('invite_check',{c:IC}).then(function(ok){if(ok){f.style.display='block';im.textContent=S.intro}else im.textContent=S.bad}).catch(function(){im.textContent=S.err})}
 f.addEventListener('submit',function(ev){ev.preventDefault();m.className='';m.textContent='';
 var e=document.getElementById('e').value.trim();
-if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){m.className='er';m.textContent='اكتب إيميل صحيح.';return}
-if(!document.getElementById('c').checked){m.className='er';m.textContent='لازم توافق على تسجيل الإيميل الأول.';return}
-b.disabled=true;m.textContent='بسجّل…';
-fetch(U,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({e:e,n:document.getElementById('n').value,i:document.getElementById('i').value})})
-.then(function(r){return r.ok?r.json():Promise.reject()}).then(function(x){
-if(x==='ok'){m.className='ok';m.textContent='✔ اتسجّل. ده تسجيل اهتمام بس، وهنكلمك لو فيه نسخة تجريبية.';f.reset()}
-else{m.className='er';m.textContent='الإيميل مش مظبوط.';b.disabled=false}})
-.catch(function(){m.className='er';m.textContent='ماتسجّلش، جرّب تاني بعد شوية.';b.disabled=false});
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){m.className='er';m.textContent=S.mail;return}
+if(!document.getElementById('c').checked){m.className='er';m.textContent=S.cons;return}
+b.disabled=true;m.textContent=S.wait;
+rp('invite_join',{c:IC,e:e,n:document.getElementById('n').value}).then(function(x){
+if(x.status==='ok'){m.textContent='';show(x,false)}
+else{m.className='er';m.textContent=x.status==='exists'?S.exists:x.status==='invite_full'?S.full:x.status==='bad_email'?S.mail:S.bad;b.disabled=false}})
+.catch(function(){m.className='er';m.textContent=S.err;b.disabled=false});
 });})();
 </script></body></html>
