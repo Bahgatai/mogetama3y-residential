@@ -26,21 +26,21 @@ form{display:flex;gap:8px;padding:8px;background:#202c33}input{flex:1;background
 button.s{background:#00a884;border:0;border-radius:50%;width:44px;height:44px;color:#fff;font:900 18px Cairo;cursor:pointer}
 .ft{font:400 10px Cairo;color:#8696a0;text-align:center;padding:4px 8px;background:#202c33}
 </style></head><body><div class="app">
-<div class="mock">نموذج تجريبي (Mockup): مفيش عضو حقيقي ولا باك إند، والردود أمثلة فقط</div>
+<div class="mock">نموذج تجريبي: مفيش حد حقيقي ولا سيرفر ورا الصفحة، والردود أمثلة بس</div>
 <div class="hd"><div class="av" id="av"><div class="ring"></div><div class="ph"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" fill="#f2c9a0"/><rect x="12" y="38" width="40" height="30" rx="14" fill="#f2c9a0"/><rect x="18" y="12" width="28" height="9" rx="4" fill="#3b2a1a"/><circle cx="27" cy="23" r="1.8" fill="#2a1c05"/><circle cx="37" cy="23" r="1.8" fill="#2a1c05"/></svg></div><div class="mo"></div></div>
-<div><div class="nm">اسم العضو (مثال)</div><span class="lb">توأم رقمي AI مش الشخص الحقيقي</span><div class="st" id="st">متصل (مثال)</div></div></div>
-<div class="ch" id="ch"><div class="sys">دي صورة مكان صورة العضو. في المنتج الفعلي بتبقى صورة العضو نفسه بموافقته، والحركة تأثير بسيط (تمثيل) وقت الرد.</div>
-<div class="b tw">أهلًا! أنا التوأم الرقمي لـ"اسم العضو"، نسخة ذكاء اصطناعي مش الشخص الحقيقي. اسألني عن شغله ومشاريعه.<span class="tag">رد تجريبي (مثال)</span></div></div>
+<div><div class="nm">فلان الفلاني (مثال)</div><span class="lb">توأم رقمي AI مش الشخص الحقيقي</span><div class="st" id="st">متصل (مثال)</div></div></div>
+<div class="ch" id="ch"><div class="sys">ده مكان صورة صاحب الصفحة. في المنتج الفعلي بتبقى صورته هو، بموافقته، والحركة تأثير بسيط (تمثيل) وقت الرد.</div>
+<div class="b tw">أهلًا! أنا التوأم الرقمي لـ"فلان"، نسخة ذكاء اصطناعي مش الشخص الحقيقي. اسألني عن شغله ومشاريعه.<span class="tag">رد تجريبي (مثال)</span></div></div>
 <div class="chips"><button>إيه اللي بتقدمه؟</button><button>أتواصل معاك إزاي؟</button><button>عندك أسعار؟</button></div>
 <form id="f"><input id="q" placeholder="اكتب سؤالك…" maxlength="200" autocomplete="off"><button class="s" type="submit">➤</button></form>
-<div class="ft">في المنتج الفعلي: سؤالك بيتحوّل لإيميل لمساعد العضو (Instinct)، والمساعد بيرد بدالو، والرد بيظهر هنا بعد وقت، وتكلفته على العضو. ده لسه ما اتبناش وما اتأكدش إنه ممكن.</div>
+<div class="ft">في المنتج الفعلي: سؤالك بيوصل لمساعد صاحب الصفحة (Instinct أو غيره) وهو اللي يرد بدالو، والتكلفة عليه. ده لسه ما اتبناش وما اتأكدش إنه ممكن.</div>
 </div><script>
-var R={'إيه اللي بتقدمه؟':'(رد تجريبي) ده مثال: هنا التوأم هيلخّص خدمات العضو من الحقول اللي العضو علّمها "عامة" بس.','أتواصل معاك إزاي؟':'(رد تجريبي) ده مثال: لو العضو فعّل التواصل هيظهر زرار "ابعت رسالة للعضو". أنا توأم AI ومقدرش أتفق باسمه.','عندك أسعار؟':'(رد تجريبي) ده مثال: التوأم مبيحددش أسعار ولا بيتعهد باسم العضو. السؤال ده بيتحوّل للعضو نفسه.'};
+var R={'إيه اللي بتقدمه؟':'(رد تجريبي) ده مثال: هنا التوأم هيلخّص خدمات صاحب الصفحة من اللي هو اختار يعرضه بس.','أتواصل معاك إزاي؟':'(رد تجريبي) ده مثال: لو صاحب الصفحة فعّل التواصل هيظهر زرار "ابعت له رسالة". أنا توأم AI ومقدرش أتفق باسمه.','عندك أسعار؟':'(رد تجريبي) ده مثال: التوأم مبيحدّدش أسعار ولا بيتعهّد باسم صاحب الصفحة. السؤال ده بيتحوّل له هو.'};
 var ch=document.getElementById('ch'),av=document.getElementById('av'),st=document.getElementById('st');
 function add(t,c,tag){var d=document.createElement('div');d.className='b '+c;d.textContent=t;if(tag){var s=document.createElement('span');s.className='tag';s.textContent=tag;d.appendChild(s)}ch.appendChild(d);ch.scrollTop=ch.scrollHeight;return d}
-function ask(q){if(!q.trim())return;add(q,'me');add('اتبعت سؤالك لمساعد العضو. الرد مش فوري: ممكن ياخد دقايق أو أكتر، ومعاد الرد بيعتمد على المساعد (مثال، مش حقيقي). سيب الصفحة مفتوحة أو اكتب إيميلك علشان يوصلك.','sys');
+function ask(q){if(!q.trim())return;add(q,'me');add('سؤالك وصل لمساعد صاحب الصفحة. الرد مش فوري: ممكن ياخد دقايق أو أكتر (مثال، مش حقيقي). سيب الصفحة مفتوحة أو سيب إيميلك علشان الرد يوصلك.','sys');
 st.textContent='مستني رد المساعد… (مثال)';var ty=document.createElement('div');ty.className='b tw ty';ty.innerHTML='<span></span><span></span><span></span>';ch.appendChild(ty);ch.scrollTop=ch.scrollHeight;
-setTimeout(function(){ty.remove();var r=R[q]||'(رد تجريبي) ده نموذج شكل بس. في المنتج الفعلي السؤال بيوصل لإيميل مساعد العضو، والمساعد بيرد بدالو، والرد بيظهر هنا بعد وقت. ولسه مش متأكدين إن ده ممكن.';add(r,'tw','رد تجريبي (مثال)');av.className='av talk';st.textContent='بيتكلم… (تمثيل)';setTimeout(function(){av.className='av';st.textContent='متصل (مثال)'},2600)},3000)}
+setTimeout(function(){ty.remove();var r=R[q]||'(رد تجريبي) ده نموذج شكل بس. في المنتج الفعلي السؤال بيوصل لمساعد صاحب الصفحة وهو اللي يرد، والرد بيظهر هنا بعد وقت. ولسه مش متأكدين إن ده ممكن.';add(r,'tw','رد تجريبي (مثال)');av.className='av talk';st.textContent='بيتكلم… (تمثيل)';setTimeout(function(){av.className='av';st.textContent='متصل (مثال)'},2600)},3000)}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var i=document.getElementById('q');ask(i.value);i.value=''});
 document.querySelectorAll('.chips button').forEach(function(b){b.onclick=function(){ask(b.textContent)}});
 </script></body></html>
