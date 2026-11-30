@@ -1,0 +1,63 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14122a"><meta name="robots" content="noindex"><title>ارفع ملفك | مهم</title><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:#14122a;color:#f3f0ff;font:400 17px/1.9 Cairo,system-ui,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:18px 16px 60px}
+a{color:#9be3ff}.logo{font:900 28px Cairo;color:#ffd36b;text-decoration:none}
+.card{margin:18px 0;padding:18px 20px;background:#221c40;border:4px solid #4b4086;border-radius:12px}
+h1{font:900 30px/1.4 Cairo;margin:6px 0 4px}h2{font:800 20px Cairo;color:#ffd36b;margin:20px 0 4px}
+ul{margin:4px 0;padding-inline-start:22px}li{margin:3px 0}
+.note{background:#2a2318;border:3px solid #b88a1c;border-radius:10px;padding:10px 14px;margin:14px 0}
+.small{font-size:13px;color:#a79fe0}
+textarea{width:100%;min-height:330px;background:#14122a;color:#f3f0ff;border:3px solid #4b4086;border-radius:10px;padding:12px;font:400 15px/1.8 Cairo,system-ui,sans-serif;direction:rtl}input{width:100%;background:#14122a;color:#f3f0ff;border:3px solid #4b4086;border-radius:10px;padding:10px;font:400 16px Cairo,system-ui,sans-serif;direction:ltr}button{background:#ffd36b;color:#14122a;border:0;border-radius:10px;padding:10px 18px;font:800 17px Cairo,system-ui,sans-serif;cursor:pointer;margin-top:10px}.no{color:#ff9aa8}.ok{color:#8fe3a8}
+.k{display:flex;gap:8px;align-items:center;justify-content:space-between;background:#14122a;border:2px solid #4b4086;border-radius:8px;padding:8px 12px;margin:6px 0}.k small{color:#a79fe0}.bad{background:#7a2a3a;color:#fff}pre{direction:ltr;text-align:left;background:#14122a;border:2px solid #4b4086;border-radius:8px;padding:10px;white-space:pre-wrap;word-break:break-all;font-size:13px}
+</style></head><body><div class="wrap"><a class="logo" href="/">مهم.vip</a>
+<h1>ارفع ملفك (من غير Instinct)</h1><div class="small">نسخة تجريبية · الصفحة دي مش معروضة في الموقع ومش بتتفهرس.</div>
+<div class="note">أي ذكاء اصطناعي (ChatGPT أو Claude أو غيره) يقابلك بالأسئلة ويطلعلك ملف واحد. انت بتراجعه، وبعدين ترفعه هنا. كل معلومة خاصة بشكل افتراضي، واللي بتعلّمه "عام" بس هو اللي ممكن يتعرض.</div>
+<div class="card"><h2>١. انسخ برومبت المقابلة</h2><textarea id="pr" readonly style="min-height:260px">أنا بابني توأم رقمي (نسخة بالذكاء الاصطناعي بتتكلم بأسلوبي) وعالم/شركة افتراضية على موقع مهم.vip. عايزك تقابلني وتجمع اللازم عني وعن مشاريعي.
+قواعد:
+1) اسألني سؤال أو اتنين في المرة، بالعربي البسيط، واستنى ردي.
+2) غطّي: اسمي المعروض، نبذة قصيرة، شغلي ومشاريعي وخدماتي، اللي بيفيد الزائر يعرفه، أسلوبي في الكلام (اطلب مني أمثلة)، وأسئلة شائعة عايزه التوأم يرد عليها.
+3) لكل معلومة اسألني: ده عام (يتعرض لأي زائر) ولا خاص (بيفضل عندي ومبيتعرضش)؟ الافتراضي خاص.
+4) ممنوع تطلب مني أو تحط في الملف: باسوردات، أرقام بطاقات أو حسابات بنكية، أرقام هوية، عنوان سكن، معلومات صحية أو عن عيلتي أو أطفالي، أو أي سر. لو كتبتها أنا، اسأل لو متأكد، والأحسن تتشال.
+5) متخترعش معلومات. أي حاجة مش عارفها اكتبها null.
+6) في الآخر اعرض لي ملخص عشان أراجعه وأعدّل، وبعد موافقتي اطلع ملف JSON واحد بالشكل ده بالظبط وبدون أي كلام قبله أو بعده.</textarea><br><button id="cp">انسخ النص</button> <span class="small">الصقه في أي AI وجاوب على أسئلته.</span></div>
+<div class="card"><h2>٢. ارفع الملف</h2>
+<p>مفتاح المتابعة بتاعك (اللي ظهرلك وقت الانضمام):</p><input id="tk" type="password" autocomplete="off" placeholder="مفتاح المتابعة">
+<p>الصق الملف (JSON) هنا، أو اختار ملف:</p><textarea id="js" style="min-height:200px;direction:ltr;text-align:left" placeholder='{"schema_version":"0.3","twin":{...}}'></textarea>
+<input id="fl" type="file" accept=".json,application/json" style="direction:rtl"><br>
+<button id="pv">راجع الملف</button> <span id="st" class="small"></span>
+<div id="rv" style="display:none"><h2>٣. مراجعة قبل الحفظ</h2><div id="rt"></div><button id="sv">احفظ في مساحتي</button></div></div>
+<div class="card"><h2>حدودها بصراحة</h2><ul><li>حد أقصى ٢٠ ألف حرف، وكل نص أقصاه ١٠٠٠ حرف.</li><li>بنرفض الملف لو فيه كود أو علامات HTML، أو روابط مش https، أو حقول مش معروفة.</li><li>بنرفض أي ملف فيه كلمة باسورد أو رقم طويل شبه رقم بطاقة. متحطش أسرار في الملف.</li><li>اللي بيتحفظ خاص، ومحدش يشوفه غيرك. بس اللي علّمته "عام" بيتحط في خانة العام، ومفيش حاجة بتتنشر على صفحة لحد ما انت توافق.</li><li>تقدر تمسحه كله من صفحة <a href="/space/">مساحتي</a>.</li><li>ده توأم رقمي بالذكاء الاصطناعي مش الشخص الحقيقي.</li></ul>
+<p class="small">شكل الملف المتوقع:</p><pre>{
+  "schema_version": "0.3",
+  "twin": {
+    "handle": "",
+    "display_name": "",
+    "language": "ar",
+    "bio": {"text": "", "public": false},
+    "projects": [{"name": "", "text": "", "public": false}],
+    "services": [{"name": "", "text": "", "public": false}],
+    "faq": [{"q": "", "a": "", "public": false}],
+    "style": {"notes": "", "examples": [""], "public": false},
+    "links": [{"label": "", "url": "", "public": false}],
+    "contact_enabled": false
+  }
+}</pre></div>
+<p class="small"><a href="/">الرئيسية</a> · <a href="/privacy.html">الخصوصية</a> · <a href="/terms.html">الشروط</a></p></div>
+<script>
+var U='https://vdfjwqpupnvplnszenfn.supabase.co/rest/v1/rpc/',AK='sb_publishable_XJAjrirx-qzebMEdhkV51w_eX3LBlwG',J=null;
+function $(i){return document.getElementById(i)}
+function say(m){$('st').textContent=m}
+function rpc(f,b){return fetch(U+f,{method:'POST',headers:{apikey:AK,Authorization:'Bearer '+AK,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+$('cp').onclick=function(){var t=$('pr');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}};
+$('fl').onchange=function(){var f=this.files[0];if(!f)return;if(f.size>40000){say('الملف كبير');return}var r=new FileReader();r.onload=function(){$('js').value=r.result};r.readAsText(f)};
+function li(t){var l=document.createElement('li');l.textContent=t;return l}
+$('pv').onclick=function(){J=null;$('rv').style.display='none';var o;try{o=JSON.parse($('js').value)}catch(e){say('الملف مش JSON صحيح');return}
+if(!o||!o.twin||o.schema_version!=='0.3'){say('الملف مش بالشكل المتوقع (schema_version 0.3)');return}
+J=o;var t=o.twin,pub=[],priv=[];function add(n,p){(p?pub:priv).push(n)}
+add('النبذة',t.bio&&t.bio.public===true);add('الأسلوب',t.style&&t.style.public===true);
+['projects','services','faq','links'].forEach(function(k){(t[k]||[]).forEach(function(x,i){add(({projects:'مشروع',services:'خدمة',faq:'سؤال',links:'رابط'})[k]+' '+(i+1)+': '+String(x.name||x.q||x.label||'').slice(0,40),x.public===true)})});
+var r=$('rt');r.textContent='';var h=document.createElement('p');h.textContent='الاسم المعروض: '+String(t.display_name||'')+' · المعرّف: '+String(t.handle||'');r.appendChild(h);
+var a=document.createElement('p');a.textContent='عام ('+pub.length+'):';a.style.color='#8fe3a8';r.appendChild(a);var u=document.createElement('ul');pub.forEach(function(x){u.appendChild(li(x))});r.appendChild(u);
+var b=document.createElement('p');b.textContent='خاص ('+priv.length+'):';r.appendChild(b);var v=document.createElement('ul');priv.forEach(function(x){v.appendChild(li(x))});r.appendChild(v);$('rv').style.display='block';say('')};
+$('sv').onclick=function(){var T=$('tk').value.trim();if(!T||!J){say('محتاج مفتاح المتابعة وملف');return}say('...');
+rpc('space_twin_import',{t:T,j:J}).then(function(x){var m={ok:'اتحفظ. عام: '+x.public_items+' عنصر.',bad_token:'مفتاح المتابعة غلط',rate_limited:'محاولات كتير. استنى شوية',too_big:'الملف كبير',bad_shape:'شكل الملف مش مظبوط',unknown_field:'فيه حقل مش معروف',bad_handle:'المعرّف غلط أو محجوز (حروف إنجليزي صغيرة وأرقام وشرطة، ٣ لـ ٣٠)',text_too_long:'فيه نص أطول من ١٠٠٠ حرف',sensitive:'الملف فيه شكل باسورد أو رقم طويل. شيله وجرب تاني',html_not_allowed:'الملف فيه علامات < أو >. شيلها',bad_link:'فيه رابط مش https'};say(m[x.status]||'حصل خطأ')})};
+</script></body></html>
