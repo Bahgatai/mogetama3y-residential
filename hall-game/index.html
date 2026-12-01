@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14100a">
+<title>لغز القاعة الكبرى</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#14100a;--card:#221a10;--line:#4a3a22;--gold:#e8b84a;--sand:#f3e3bf;--mut:#b7a37c;--ok:#5fc27e;--bad:#e0654f}
+html,body{margin:0;background:var(--bg);color:var(--sand);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100%}
+body{background:radial-gradient(120% 60% at 50% 0%,#3a2a12 0%,var(--bg) 60%) fixed;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#app{max-width:520px;margin:0 auto;padding:14px 14px 30px;min-height:100vh;display:flex;flex-direction:column}
+h1{font-size:30px;margin:6px 0;color:var(--gold);line-height:1.25}h2{font-size:21px;margin:4px 0 8px;color:var(--gold)}
+p{line-height:1.75;margin:8px 0;font-size:17px}.mut{color:var(--mut);font-size:14px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:19px;font-weight:700;background:var(--gold);color:#241806;cursor:pointer;margin-top:12px;font-family:inherit}
+.btn.alt{background:transparent;color:var(--gold);border:2px solid var(--gold)}.btn:active{transform:scale(.98)}.btn[disabled]{opacity:.4}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 2px 10px;border-bottom:1px solid var(--line);margin-bottom:12px;font-size:15px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.art{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;cursor:pointer;font-family:inherit;color:var(--sand);position:relative}
+.art svg{width:100%;height:92px}.art b{display:block;font-size:16px;margin-top:4px}.art.done{border-color:var(--ok)}
+.art .tag{position:absolute;top:6px;left:6px;font-size:12px;background:#2d4a36;color:#bff0cc;border-radius:99px;padding:2px 8px}
+.hall{height:46px;margin:2px 0 12px;border-radius:12px;background:linear-gradient(#2b2012,#1a130a);border:1px solid var(--line);position:relative;overflow:hidden}
+.hall i{position:absolute;bottom:0;width:10px;background:#5a4526;border-radius:3px 3px 0 0}
+.prog{height:8px;background:#2b2012;border-radius:9px;overflow:hidden;margin:6px 0 12px}.prog>div{height:100%;background:var(--gold);transition:width .4s}
+.modal{position:fixed;inset:0;background:rgba(5,3,0,.78);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{background:#1d150b;border-top:2px solid var(--gold);border-radius:22px 22px 0 0;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:16px 16px 26px;animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .pic{width:130px;height:130px;margin:0 auto;display:block}
+.opt{display:block;width:100%;text-align:right;background:var(--card);border:2px solid var(--line);color:var(--sand);padding:13px;border-radius:12px;font-size:17px;margin-top:9px;font-family:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:#1d3626}.opt.bad{border-color:var(--bad);background:#3a1a14;opacity:.6}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}
+.slot{aspect-ratio:1;border:2px dashed var(--gold);border-radius:14px;display:flex;align-items:center;justify-content:center;background:#1a130a;cursor:pointer}
+.slot svg{width:70%;height:70%}.slot.ok{border-style:solid;border-color:var(--ok)}.slot.no{border-style:solid;border-color:var(--bad)}
+.tray{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.sym{aspect-ratio:1;border:2px solid var(--line);border-radius:14px;background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer}.sym svg{width:70%;height:70%}.sym.used{opacity:.25}
+.door{background:linear-gradient(#2e2210,#1a130a);border:2px solid var(--gold);border-radius:18px;padding:14px;text-align:center;margin-bottom:10px}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.big{font-size:54px;color:var(--gold);font-weight:800;text-align:center;margin:4px 0}.row{display:flex;gap:10px}.row>*{flex:1}
+.cert{border:2px solid var(--gold);border-radius:18px;padding:16px;text-align:center;background:#1d150b;margin-top:8px}
+.foot{margin-top:auto;padding-top:22px;text-align:center;color:var(--mut);font-size:12.5px;line-height:1.7}
+.hint{background:#2a2110;border:1px dashed var(--gold);border-radius:12px;padding:10px;margin-top:10px;font-size:15px}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+/* رسومات SVG بسيطة مرسومة بالكود */
+const G='#e8b84a',SD='#f3e3bf';
+const SY={
+ ankh:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="28" rx="16" ry="20" fill="none" stroke="${G}" stroke-width="9"/><path d="M50 48V94M26 62H74" stroke="${G}" stroke-width="9" stroke-linecap="round"/></svg>`,
+ eye:`<svg viewBox="0 0 100 100"><path d="M8 46Q50 12 92 46Q50 74 8 46Z" fill="none" stroke="${G}" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="45" r="11" fill="${G}"/><path d="M50 62V80Q50 90 62 90M34 60Q26 74 18 80" fill="none" stroke="${G}" stroke-width="6" stroke-linecap="round"/><path d="M8 34Q50 6 92 34" fill="none" stroke="${G}" stroke-width="5" stroke-linecap="round"/></svg>`,
+ scarab:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="56" rx="24" ry="30" fill="${G}"/><circle cx="50" cy="22" r="11" fill="${G}"/><path d="M50 30V84M28 50Q50 58 72 50" stroke="#241806" stroke-width="3" fill="none"/><path d="M28 44L8 34M26 60L6 62M30 76L12 90M72 44L92 34M74 60L94 62M70 76L88 90" stroke="${G}" stroke-width="6" stroke-linecap="round"/></svg>`,
+ feather:`<svg viewBox="0 0 100 100"><path d="M50 4C72 22 74 62 50 88C26 62 28 22 50 4Z" fill="${G}"/><path d="M50 10V98" stroke="#241806" stroke-width="3"/><path d="M50 30L36 40M50 44L34 56M50 58L38 70M50 30L64 40M50 44L66 56M50 58L62 70" stroke="#241806" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+ stone:`<svg viewBox="0 0 100 100"><path d="M24 92V30Q24 10 50 10Q76 10 76 30V92Z" fill="#6e5a3a" stroke="${G}" stroke-width="3"/><g stroke="${SD}" stroke-width="2.4" stroke-linecap="round" opacity=".85"><path d="M34 28H66M34 38H60M34 48H66"/><path d="M34 62H66M34 72H58M34 82H64" stroke-dasharray="6 3"/></g></svg>`,
+ mask:`<svg viewBox="0 0 100 100"><path d="M18 40Q18 8 50 8Q82 8 82 40V56Q82 70 70 78L66 92H34L30 78Q18 70 18 56Z" fill="${G}" stroke="#7a5a1a" stroke-width="2"/><path d="M18 40H82" stroke="#1f4fa0" stroke-width="7"/><path d="M30 38Q36 32 44 38M56 38Q64 32 70 38" fill="none" stroke="#241806" stroke-width="3.5"/><circle cx="37" cy="46" r="4" fill="#241806"/><circle cx="63" cy="46" r="4" fill="#241806"/><path d="M42 66Q50 70 58 66" stroke="#7a5a1a" stroke-width="3" fill="none"/><path d="M34 80L66 80M38 86H62" stroke="#1f4fa0" stroke-width="4"/></svg>`,
+ heart:`<svg viewBox="0 0 100 100"><path d="M50 14V84M20 84H80M16 30H84" stroke="${G}" stroke-width="5" stroke-linecap="round"/><path d="M16 30L6 56H30Z M84 30L74 56H96Z" fill="none" stroke="${G}" stroke-width="3"/><path d="M18 62Q14 66 18 72Q22 76 28 72Q32 66 28 62Z" fill="#a52f24"/><path d="M84 62C94 66 90 78 84 80C78 78 74 66 84 62Z" fill="${SD}"/></svg>`
+};
+const ART=[
+ {id:'mask',n:'القناع الذهبي',sym:'ankh',t:'ده قناع الملك توت عنخ آمون. اتصنع من حوالي ١٠ كيلو ذهب مع حجارة ملونة، واتلاقى سنة ١٩٢٢ جوه مقبرته في وادي الملوك. المصريين القدماء كانوا بيعتبروا القناع بيحفظ ملامح صاحبه عشان يتعرف عليه في الحياة الأخرى.',q:'مين الأثري اللي اكتشف مقبرة توت عنخ آمون سنة ١٩٢٢؟',o:['هوارد كارتر','شامبليون','عالم مصريات من القرن العشرين اسمه رشيد'],a:0,s:'عنخ',m:'الحياة. مفتاح الحياة، بيتحط في إيد الآلهة والملوك.'},
+ {id:'eye',n:'عين حورس',sym:'eye',t:'عين حورس (الوجات) تميمة كانت بتتلبس أو بتتحط على المومياء للحماية والصحة. الأسطورة بتقول إن حورس فقد عينه في صراعه مع ست، واتشفت وبقت رمز للشفاء.',q:'عين حورس كانت رمز لإيه؟',o:['الحرب','الحماية والشفا','التجارة'],a:1,s:'عين حورس',m:'الحماية والشفا.'},
+ {id:'scarab',n:'الجعران',sym:'scarab',t:'الجعران حشرة كانت بتدحرج كرة الروث قدامها، والمصري القديم شبّهها بالشمس وهي بتتحرك في السما كل يوم. عشان كده بقى رمز للخلق والبعث والتجدد، وكان يتصنع منه تمائم وأختام.',q:'الجعران كان بيفكّر المصريين بإيه؟',o:['شروق الشمس وتجدد الحياة','النيل وقت الفيضان','الصحرا'],a:0,s:'الجعران',m:'التجدد والبعث.'},
+ {id:'heart',n:'ميزان القلب',sym:'feather',t:'في الحياة الأخرى، حسب العقيدة المصرية القديمة، قلب الإنسان كان بيتوزن قصاد ريشة الإلهة ماعت. لو القلب أخف أو بنفس وزن الريشة، يبقى صاحبه عاش بعدل وبيعدي بسلام.',q:'القلب كان بيتوزن قصاد إيه؟',o:['حجر','ريشة ماعت','قطعة ذهب'],a:1,s:'ريشة ماعت',m:'العدل والحق.'},
+ {id:'stone',n:'حجر رشيد (نسخة للتعليم)',sym:null,hint:true,t:'حجر رشيد مكتوب عليه نص واحد بتلات خطوط: هيروغليفي وديموطيقي ويوناني. الأصل موجود في المتحف البريطاني، مش في مصر. بفضل الخط اليوناني قدر شامبليون سنة ١٨٢٢ يفك الهيروغليفية. القطعة هنا مجرد عرض تعليمي في اللعبة.',q:'مين اللي فك رموز الهيروغليفية بمساعدة حجر رشيد؟',o:['شامبليون','هوارد كارتر','نابليون'],a:0,s:'تلميح',m:'تلميح للباب: بتفتح لك أول خانة صح.'}
+];
+const ORDER=['ankh','eye','scarab','feather'];
+let S;
+const sound=(f,d=.12)=>{try{const c=sound.c||(sound.c=new (window.AudioContext||window.webkitAudioContext)()),o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='triangle';g.gain.value=.06;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}};
+const best=()=>+localStorage.getItem('qa_best')||0;
+function reset(){S={sc:0,done:{},syms:[],hint:false,slots:[null,null,null,null],tries:0,t0:Date.now(),fixed:[]}}
+function home(){reset();app.innerHTML=`<div style="text-align:center;margin-top:18px"><div style="width:120px;margin:0 auto">${SY.ankh}</div><h1>لغز القاعة الكبرى</h1><p>انت مستكشف داخل قاعة آثار مصرية. خمس قطع في القاعة، كل قطعة بتحكي حكايتها وبتسألك سؤال. اللي بتجمعه بيفتح الباب الأخير.</p><p class="mut">مدة اللعبة حوالي ٣ دقايق · بتتلعب على الموبايل</p>${best()?`<div class="pill" style="display:inline-block">أعلى نتيجة ليك: ${best()}</div>`:''}<button class="btn" id="go">ابدأ الاستكشاف</button></div>${foot()}`;$('#go').onclick=hall}
+const foot=()=>`<div class="foot">عرض تجريبي (Prototype) لتصميم تجربة اكتشاف على الموبايل. غير تابع للمتحف المصري الكبير ولا لأي جهة، والمعلومات تعليمية مبسطة.</div>`;
+function hall(){const n=Object.keys(S.done).length,all=n===ART.length;
+ app.innerHTML=`<div class="top"><span class="pill">النقاط ${S.sc}</span><span class="pill">القطع ${n}/${ART.length}</span><span class="pill">الرموز ${S.syms.length}/4</span></div>
+ <div class="hall">${[8,22,36,50,64,78,92].map(x=>`<i style="left:${x}%;height:${26+((x*7)%14)}px"></i>`).join('')}</div>
+ <h2>القاعة</h2><p class="mut" style="margin-top:0">دوس على أي قطعة تشوفها وتجاوب سؤالها.</p>
+ <div class="prog"><div style="width:${n/ART.length*100}%"></div></div>
+ <div class="grid">${ART.map(a=>`<button class="art ${S.done[a.id]?'done':''}" data-i="${a.id}">${S.done[a.id]?'<span class="tag">تمت</span>':''}${SY[a.sym||a.id]}<b>${a.n}</b></button>`).join('')}</div>
+ <button class="btn" id="door" ${all?'':'disabled'}>${all?'روح للباب الأخير':'افتح كل القطع الأول'}</button>
+ ${S.syms.length?`<button class="btn alt" id="cod">سجل الرموز اللي جمعتها</button>`:''}${foot()}`;
+ document.querySelectorAll('.art').forEach(b=>b.onclick=()=>art(b.dataset.i));$('#door').onclick=()=>all&&door();if($('#cod'))$('#cod').onclick=codex}
+function modal(h){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="sheet">${h}</div>`;document.body.appendChild(m);return m}
+function art(id){const a=ART.find(x=>x.id===id);if(S.done[id])return codexOne(a);let wrong=0;
+ const m=modal(`<div class="pic">${SY[a.sym||a.id]}</div><h2 style="text-align:center">${a.n}</h2><p>${a.t}</p><div class="hint">سؤال: <b>${a.q}</b></div><div id="o">${a.o.map((x,i)=>`<button class="opt" data-i="${i}">${x}</button>`).join('')}</div><div id="res"></div>`);
+ m.onclick=e=>{if(e.target===m&&S.done[id])m.remove()};
+ m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===a.a){b.classList.add('ok');const pts=wrong?10:20;S.sc+=pts;S.done[id]=1;sound(660);sound(880,.2);
+   if(a.sym)S.syms.push(a.sym);if(a.hint)S.hint=true;
+   m.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+   $('#res').innerHTML=`<div class="hint" style="border-color:var(--ok)">صح! +${pts} نقطة.<br>${a.hint?'كسبت <b>تلميح</b>: هيفتح لك خانة صح في الباب.':`فتحت رمز <b>${a.s}</b>: ${a.m}`}</div><button class="btn" id="nx">كمّل</button>`;
+   $('#nx').onclick=()=>{m.remove();hall()}}
+  else{b.classList.add('bad');b.disabled=true;wrong++;S.sc=Math.max(0,S.sc-5);sound(180,.25);$('#res').innerHTML=`<div class="hint" style="border-color:var(--bad)">لأ، جرب تاني (-٥ نقط). الإجابة في النص اللي فوق.</div>`}})}
+function codexOne(a){const m=modal(`<div class="pic">${SY[a.sym||a.id]}</div><h2 style="text-align:center">${a.n}</h2><p>${a.t}</p><p><b>${a.s}:</b> ${a.m}</p><button class="btn" id="cl">تمام</button>`);$('#cl').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()}}
+function codex(){const m=modal(`<h2>سجل الرموز</h2>${ART.filter(a=>a.sym&&S.done[a.id]).map(a=>`<div class="row" style="align-items:center;margin:8px 0"><div style="flex:0 0 56px">${SY[a.sym]}</div><div><b>${a.s}</b><div class="mut">${a.m}</div></div></div>`).join('')}<button class="btn" id="cl">قفل</button>`);$('#cl').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()}}
+function door(){
+ const names={ankh:'عنخ',eye:'عين حورس',scarab:'الجعران',feather:'ريشة ماعت'};
+ const draw=(msg)=>{app.innerHTML=`<div class="top"><span class="pill">النقاط ${S.sc}</span><span class="pill">المحاولات ${S.tries}</span><button class="pill" id="cod" style="color:var(--gold);font-family:inherit">السجل</button></div>
+ <div class="door"><h2>الباب الأخير</h2><p style="margin:4px 0">منقوش على الباب:<br><b>«اللي يعدّي يبدأ بـ<span style="color:var(--gold)">الحياة</span>، وتحميه <span style="color:var(--gold)">الحماية</span>، ويتجدد بـ<span style="color:var(--gold)">البعث</span>، ويتوزن بـ<span style="color:var(--gold)">العدل</span>»</b></p></div>
+ <div class="slots" id="sl">${S.slots.map((s,i)=>`<div class="slot ${S.fixed.includes(i)?'ok':''} ${S.mark&&S.mark[i]==='n'?'no':''}" data-i="${i}">${s?SY[s]:''}</div>`).join('')}</div>
+ <div id="msg" class="mut" style="min-height:24px;text-align:center">${msg||'رتّب الرموز بنفس ترتيب النقش. دوس على خانة عشان تفضيها.'}</div>
+ <div class="tray">${['ankh','eye','scarab','feather'].map(k=>`<div class="sym ${S.slots.includes(k)?'used':''}" data-k="${k}">${SY[k]}</div>`).join('')}</div>
+ <div class="row"><button class="btn" id="chk">افتح الباب</button>${S.hint&&!S.hintUsed?`<button class="btn alt" id="hn">استخدم التلميح</button>`:''}</div>${foot()}`;
+ $('#cod').onclick=codex;
+ document.querySelectorAll('.sym').forEach(e=>e.onclick=()=>{const k=e.dataset.k;if(S.slots.includes(k))return;const i=S.slots.indexOf(null);if(i<0)return;S.slots[i]=k;S.mark=null;sound(520,.07);draw()});
+ document.querySelectorAll('.slot').forEach(e=>e.onclick=()=>{const i=+e.dataset.i;if(S.fixed.includes(i))return;S.slots[i]=null;S.mark=null;draw()});
+ if($('#hn'))$('#hn').onclick=()=>{S.hintUsed=1;S.slots=S.slots.map((s,i)=>i===0?'ankh':(s==='ankh'?null:s));S.fixed.push(0);draw('التلميح فتح لك الخانة الأولى: عنخ.')};
+ $('#chk').onclick=()=>{if(S.slots.includes(null)){$('#msg').textContent='املا الأربع خانات الأول.';return}
+  S.tries++;const mk=S.slots.map((s,i)=>s===ORDER[i]?'y':'n');const c=mk.filter(x=>x==='y').length;
+  if(c===4){win()}else{sound(180,.25);S.mark=null;S.sc=Math.max(0,S.sc-5);S.slots=S.slots.map((s,i)=>S.fixed.includes(i)||mk[i]==='y'?s:s);S.fixed=mk.map((x,i)=>x==='y'?i:-1).filter(i=>i>=0);
+   S.slots=S.slots.map((s,i)=>mk[i]==='y'?s:null);draw(`${c} من ٤ في مكانهم الصح (-٥ نقط). الباقي اتفضّى، جرب تاني.`);$('#sl').classList.add('shake')}}};
+ draw()}
+function win(){sound(660);setTimeout(()=>sound(880),140);setTimeout(()=>sound(1100,.3),300);
+ const sec=Math.round((Date.now()-S.t0)/1000),bonus=Math.max(0,60-Math.floor(sec/3)),tot=S.sc+bonus+(S.hintUsed?0:15);
+ if(tot>best())localStorage.setItem('qa_best',tot);
+ const rank=tot>=130?'كبير الأثريين':tot>=100?'مستكشف ماهر':'مستكشف مبتدئ';
+ app.innerHTML=`<div style="text-align:center;margin-top:10px"><div style="width:110px;margin:0 auto">${SY.mask}</div><h1>الباب اتفتح!</h1></div>
+ <div class="cert"><div class="mut">رتبتك</div><div class="big" style="font-size:34px">${rank}</div><div class="big">${tot}</div><div class="mut">نقاط الإجابات ${S.sc} · بونص السرعة ${bonus}${S.hintUsed?'':' · بونص من غير تلميح ١٥'}<br>الوقت ${Math.floor(sec/60)} د ${sec%60} ث · محاولات الباب ${S.tries}</div></div>
+ <p>خلصت الرحلة: جمعت ٤ رموز، وكل رمز كان له حكاية في القاعة. دي فكرة تجربة اكتشاف قصيرة بتتلعب في دقايق من الموبايل.</p>
+ <button class="btn" id="re">العب تاني</button>${foot()}`;$('#re').onclick=home}
+home();
+</script></body></html>
